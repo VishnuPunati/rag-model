@@ -1,0 +1,10 @@
+name: multimodal-rag-system
+language: python
+framework: fastapi
+entrypoint: uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+test_command: pytest
+evaluation_command: python -m src.evaluation.evaluator --dataset sample_documents/evaluation_queries.json
+artifacts:
+  architecture: ARCHITECTURE.md
+  readme: README.md
+  env_example: .env.example

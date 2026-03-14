@@ -1,0 +1,22 @@
+[
+  {
+    "query": "Which quarter is the peak in the chart?",
+    "relevant_sources": [
+      {
+        "document_id": "market_brief.txt",
+        "page_number": 1,
+        "content_type": "text"
+      }
+    ]
+  },
+  {
+    "query": "What region has stronger retention in the product memo?",
+    "relevant_sources": [
+      {
+        "document_id": "product_update.txt",
+        "page_number": 1,
+        "content_type": "text"
+      }
+    ]
+  }
+]

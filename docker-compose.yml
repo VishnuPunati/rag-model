@@ -1,0 +1,38 @@
+services:
+  rag-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_CLIP_DEPS: ${INSTALL_CLIP_DEPS:-false}
+    container_name: multimodal-rag-api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AUTO_INGEST_SAMPLE_DOCS: ${AUTO_INGEST_SAMPLE_DOCS:-true}
+      CHROMA_COLLECTION_NAME: ${CHROMA_COLLECTION_NAME:-multimodal_rag}
+      CHROMA_DIR: /app/data/chroma
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-50}
+      CHUNK_SIZE: ${CHUNK_SIZE:-400}
+      CLIP_MODEL_NAME: ${CLIP_MODEL_NAME:-clip-ViT-B-32}
+      EMBEDDING_CACHE_DIR: /app/data/embedding_cache
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-hash}
+      FUSION_FETCH_K: ${FUSION_FETCH_K:-10}
+      HF_HOME: /app/data/hf_cache
+      IMAGE_OUTPUT_DIR: /app/data/extracted_images
+      MAX_GENERATION_IMAGES: ${MAX_GENERATION_IMAGES:-3}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_VLM_MODEL: ${OPENAI_VLM_MODEL:-gpt-4o-mini}
+      PYTHONPATH: /app
+      RETRIEVAL_TOP_K: ${RETRIEVAL_TOP_K:-6}
+      SAMPLE_DOCUMENTS_DIR: /app/sample_documents
+      TESSERACT_CMD: ${TESSERACT_CMD:-}
+      UPLOAD_DIR: /app/data/uploads
+      VLM_PROVIDER: ${VLM_PROVIDER:-extractive}
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data:/app/data
+      - ./sample_documents:/app/sample_documents:ro
+    restart: unless-stopped
